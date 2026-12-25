@@ -64,3 +64,7 @@ needed. Do not relabel third-party licenses or attach restrictions to material
 whose license prohibits such additional restrictions. Source-specific rights govern.
 Reference: https://creativecommons.org/licenses/by/4.0/ and
 https://creativecommons.org/licenses/by-nc/4.0/.
+
+## Dictionary stewardship and access (2026-12-25)
+**The Zomi Dictionary master dataset is stewarded by Zomi linguists through the Zomi Research Institute for linguistic research, language preservation, educational advancement, technological innovation and the collective benefit of the Zomi people.**
+The complete master dataset and bulk derivatives are restricted from further ZRI distribution unless explicitly reauthorized. Public tooling and synthetic examples may remain available; do not embed protected dictionary data in software, packages, demos or new model handoffs. Existing valid CC BY 4.0 rights are unaffected. Retain historical attribution and release records while separately controlling access to private archives.
