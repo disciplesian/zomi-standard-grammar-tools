@@ -18,6 +18,8 @@ KINDS = {
 SPLITS = {"train", "validation", "test"}
 LICENSES = {"MIT", "Apache-2.0", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0"}
 MAX_LINE = 2_000_000
+RESTRICTED_DICTIONARY_HASHES = {"c5feab441b6009426b68bf93c1af48fc2339b3e8d77ba9ada10cdd965fe258cf", "633247dcee4a0b086ccdfcd91d14c8a36798fb24fbdb2db23616e05dcafb178e"}
+RESTRICTED_SOURCE_MARKERS = ("zomi-dictionary-research-dataset", "zri-dict-", "restricted_dictionary", "dictionary_master")
 
 def normalized(value):
     return " ".join(unicodedata.normalize("NFC", value).casefold().split())
@@ -142,6 +144,13 @@ def audit_manifest(path, root):
         issues["missing_version_or_license"] += 1
     if manifest.get("publication_approved") is not True:
         issues["publication_not_approved"] += 1
+    if manifest.get("artifact_type") in {"dataset", "model"} and manifest.get("distribution_class") != "public_reviewed_nonrestricted":
+        issues["distribution_class_not_public_reviewed"] += 1
+    # Conservative local release guard: declared source markers, known pinned hashes.
+    # This is not a proof that an arbitrary transformed file is free of restricted data.
+    declared = json.dumps(manifest, ensure_ascii=False).casefold()
+    if any(marker in declared for marker in RESTRICTED_SOURCE_MARKERS) or any(h in declared for h in RESTRICTED_DICTIONARY_HASHES):
+        issues["restricted_dictionary_distribution_hold"] += 1
     files = manifest.get("files")
     checked = 0
     seen = set()

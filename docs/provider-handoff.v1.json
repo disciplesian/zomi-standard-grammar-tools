@@ -14,7 +14,12 @@
     "source_attribution": "Disciple Sian (Sianpu), Zomi Dictionary; Zomi Research Institute",
     "sha256": "633247dcee4a0b086ccdfcd91d14c8a36798fb24fbdb2db23616e05dcafb178e",
     "scope": "unsplit source lexical collection; source labels, not independently validated gold",
-    "license_evidence": "owner-authorized pinned export and specific CC BY 4.0 confirmation"
+    "license_evidence": "owner-authorized pinned export and specific CC BY 4.0 confirmation",
+    "visibility": "private",
+    "distribution_status": "suspended_by_steward; existing valid license rights unaffected",
+    "public_download_enabled": false,
+    "external_transfer_authorized": false,
+    "stewardship": "Zomi linguists through the Zomi Research Institute"
   },
   "model": {
     "repo": "https://huggingface.co/ZomiLanguage/zri-source-pos-research-baseline",
@@ -25,7 +30,8 @@
     "accuracy": 0.7069748245976063,
     "macro_f1": 0.4396497038881629,
     "majority_accuracy": 0.585224927775485,
-    "scope": "single-source exact-normalized-form holdout; no independent contextual POS evaluation"
+    "scope": "single-source exact-normalized-form holdout; no independent contextual POS evaluation",
+    "distribution_review": "existing historical release; no new handoff before review"
   },
   "benchmarks": [
     "ZomiBench",
@@ -41,7 +47,7 @@
     "scope": "local-only reference endpoint; not a hosted production API"
   },
   "provider_adoption": {
-    "status": "ready for technical review; no external provider acceptance confirmed",
+    "status": "metadata-only technical review; no dataset transfer or provider acceptance authorized",
     "targets": [
       "Google Translate / Google Research",
       "Meta multilingual language and speech research",

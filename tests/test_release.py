@@ -39,7 +39,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(audit_dataset(self.rows(r),"parallel")["non_nfc_records"],1)
     def manifest(self,rel="asset.txt",**updates):
         blob=b"synthetic"; (self.root/"asset.txt").write_bytes(blob)
-        d=dict(template_only=False,publisher="Zomi Research Institute",display_language="Zomi",language_code="ctd",artifact_type="dataset",version="0.1",license="CC-BY-4.0",publication_approved=True,files=[dict(path=rel,sha256=hashlib.sha256(blob).hexdigest(),bytes=len(blob))])
+        d=dict(template_only=False,publisher="Zomi Research Institute",display_language="Zomi",language_code="ctd",artifact_type="dataset",version="0.1",license="CC-BY-4.0",publication_approved=True,distribution_class="public_reviewed_nonrestricted",files=[dict(path=rel,sha256=hashlib.sha256(blob).hexdigest(),bytes=len(blob))])
         d.update(updates); f=self.root/"manifest.json";f.write_text(json.dumps(d));return f
     def test_hash_and_tamper(self):
         f=self.manifest(); self.assertTrue(audit_manifest(f,self.root)["passed"])
@@ -48,6 +48,18 @@ class ReleaseTests(unittest.TestCase):
     def test_traversal_and_template(self):
         f=self.manifest("../asset.txt",template_only=True,publication_approved=False)
         self.assertEqual(set(audit_manifest(f,self.root)["errors"]),{"unsafe_file_path","template_not_release","publication_not_approved"})
+    def test_dictionary_hold(self):
+        for marker in ("restricted_dictionary", "zomi-dictionary-research-dataset", "633247dcee4a0b086ccdfcd91d14c8a36798fb24fbdb2db23616e05dcafb178e"):
+            f=self.manifest(source_ref=marker)
+            self.assertIn("restricted_dictionary_distribution_hold",audit_manifest(f,self.root)["errors"])
+    def test_missing_distribution_class(self):
+        f=self.manifest(distribution_class=None)
+        self.assertIn("distribution_class_not_public_reviewed",audit_manifest(f,self.root)["errors"])
+    def test_dictionary_preparation_defaults_closed(self):
+        from zsg_tools.dictionary_release import prepare
+        with self.assertRaisesRegex(ValueError,"distribution on hold"):
+            prepare(self.root/"missing.csv",self.root/"new-output")
+        self.assertFalse((self.root/"new-output").exists())
     def test_symlink(self):
         f=self.manifest("link.txt")
         (self.root/"link.txt").symlink_to(self.root/"asset.txt")

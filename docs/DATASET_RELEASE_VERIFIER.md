@@ -45,3 +45,6 @@ Adapt the existing template; set template_only to false only for a real release.
 - Scripture and cultural media: never assume that a software license clears the content; require rights-holder and cultural review.
 
 Keep source material, permission evidence and private archives out of public repositories. Publish clean code, synthetic examples and separately authorized artifacts. Use the project-specific ZRI standard for manual acceptance and publication gates.
+
+## Distribution hold
+Public dataset/model manifests require `distribution_class: public_reviewed_nonrestricted`. The checker rejects declared restricted-dictionary markers and known master/derivative hashes. This is a conservative guard, not a proof against transformed or undeclared content. Keep raw and private derivatives off publication runners.

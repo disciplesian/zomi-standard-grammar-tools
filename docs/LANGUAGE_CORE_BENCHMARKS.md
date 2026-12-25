@@ -2,12 +2,11 @@
 Technical guide (CC BY 4.0); software MIT.
 
 ## Data and model
-- [Zomi Dictionary Research Dataset](https://github.com/disciplesian/zomi-dictionary-research-dataset): 24,944 owner-authorized English–Zomi lexical rows, CC BY 4.0, public source snapshot, not gold labels.
-- [Hugging Face dataset](https://huggingface.co/datasets/ZomiLanguage/zomi-dictionary-research-dataset): consolidated CSV plus dataset card, provenance and manifest.
+- Historical dictionary derivative: 24,944 lexical rows; both repository mirrors are now private and further distribution is on hold. Existing valid CC BY 4.0 rights remain unaffected.
 - [Experimental source POS label research model](https://huggingface.co/ZomiLanguage/zri-source-pos-research-baseline): JSON character n-gram naive Bayes model; not contextual POS, grammar correction, MT or an LLM.
 
 ## Reference service
-Install from this repository: `python -m pip install .`. Download the authorized dictionary CSV from the pinned dataset revision. Build an index: `zri-core build-index dictionary.csv dictionary.sqlite`. Inspect tokens: `zri-core inspect "text"`. Exact lookup: `zri-core lookup dictionary.sqlite "query" --language en`. Run the local reference server: `python -m zsg_tools.service --db dictionary.sqlite`. It binds exclusively to 127.0.0.1:8765; use it only as a local research reference. Production requires an authenticated HTTPS proxy, request limits, access controls, monitoring, cache governance, load testing and independent security review. Do not expose an unprotected server or forward private records to third parties. Browser/mobile apps must use their authorized backend, not loopback on a remote device.
+Install from this repository: `python -m pip install .`. Use a local, separately authorized private dictionary CSV or synthetic fixture; do not fetch bulk data for public use. Build an index: `zri-core build-index dictionary.csv dictionary.sqlite`. Inspect tokens: `zri-core inspect "text"`. Exact lookup: `zri-core lookup dictionary.sqlite "query" --language en`. Run the local reference server: `python -m zsg_tools.service --db dictionary.sqlite`. It binds exclusively to 127.0.0.1:8765; use it only as a local research reference. Production requires an authenticated HTTPS proxy, request limits, access controls, monitoring, cache governance, load testing and independent security review. Do not expose an unprotected server or forward private records to third parties. Browser/mobile apps must use their authorized backend, not loopback on a remote device.
 
 API: GET /v1/health; POST /v1/lookup {query, language: en|ctd, limit: 1–100}; POST /v1/inspect {text}. JSON body max 64 KiB. Returns preserved source labels or Unicode code-point token offsets. It doesn't provide fuzzy search, morphological rules, contextual correction, translation, speech, TTS or OCR. Exact lookup uses bound SQL parameters and no data modifications.
 
@@ -28,4 +27,4 @@ zri-bench --track ZomiMT-Bench --cases reference.jsonl --predictions outputs.jso
 zri-source-pos dictionary.csv research-model
 ```
 
-Provider handoff: share the public dataset/model URLs, exact revisions, stated license, data card and model card. For actual MT request independently reviewed parallel sentences from multiple genres; for corpus and Bible work require edition-specific permissions. For ASR use consented audio and speaker-disjoint WER; for TTS require explicit voice-synthesis consent. No approval for a provider's training, integration, or product inclusion is claimed.
+Provider handoff: share technical documentation and public-safe metadata only; no bulk dictionary or new dictionary-derived model handoff without explicit authorization. For actual MT request independently reviewed parallel sentences from multiple genres; for corpus and Bible work require edition-specific permissions. For ASR use consented audio and speaker-disjoint WER; for TTS require explicit voice-synthesis consent. No approval for a provider's training, integration, or product inclusion is claimed.

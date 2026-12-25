@@ -5,7 +5,9 @@ SOURCE_SHA256="c5feab441b6009426b68bf93c1af48fc2339b3e8d77ba9ada10cdd965fe258cf"
 FIELDS=("id","english","part_of_speech","zomi","Meaning","also_means","Examples","search_count")
 OUT=("id","english","zomi","part_of_speech")
 PATTERN=re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|https?://|www\.|\b(?:\+?\d[\s().-]*){9,}\b",re.I)
-def prepare(source,out):
+def prepare(source,out,*,private_only=False):
+    if private_only is not True:
+        raise ValueError("dictionary distribution on hold; private research preparation requires explicit private_only=True")
     raw=Path(source).read_bytes()
     if hashlib.sha256(raw).hexdigest()!=SOURCE_SHA256:raise ValueError("source bytes do not match owner authorization")
     import io
@@ -26,11 +28,11 @@ def prepare(source,out):
     dest=path/"dictionary.csv"
     with dest.open("x",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=OUT,lineterminator="\n");w.writeheader();w.writerows(rows)
-    counts.update(released_records=len(rows),blank_pos=sum(not r["part_of_speech"].strip() for r in rows),source_sha256=SOURCE_SHA256,release_sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),release_bytes=dest.stat().st_size)
+    counts.update(distribution_class="restricted_dictionary",publication_approved=False,prepared_records=len(rows),blank_pos=sum(not r["part_of_speech"].strip() for r in rows),source_sha256=SOURCE_SHA256,release_sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),release_bytes=dest.stat().st_size)
     with (path/"preparation-report.json").open("x",encoding="utf-8") as f:json.dump(counts,f,indent=2);f.write("\n")
     return counts
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("source");p.add_argument("out");a=p.parse_args()
-    try:print(json.dumps(prepare(a.source,a.out),indent=2))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("source");p.add_argument("out");p.add_argument("--private-only",action="store_true",help="prepare only in a restricted local workspace; not for publication");a=p.parse_args()
+    try:print(json.dumps(prepare(a.source,a.out,private_only=a.private_only),indent=2))
     except (OSError,ValueError,csv.Error):p.exit(1,"Preparation blocked: check source and output.\n")
 if __name__=="__main__":main()

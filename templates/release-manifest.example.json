@@ -12,5 +12,6 @@
   "split_counts": null,
   "evaluation": null,
   "publication_approved": false,
-  "notes": "Template only. Fill from verified evidence. Do not publish private permission receipts, identifiers, tokens or data."
+  "notes": "Template only. Fill from verified evidence. Do not publish private permission receipts, identifiers, tokens or data.",
+  "distribution_class": "unreviewed"
 }
