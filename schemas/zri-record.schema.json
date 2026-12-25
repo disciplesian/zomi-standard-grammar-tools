@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/schemas/zri-record.schema.json",
+  "title": "ZRI reviewed research record",
+  "description": "Per-record structure only. Cross-row checks, actual rights, consent and language quality need further verification.",
+  "type": "object",
+  "required": [
+    "id",
+    "source_group",
+    "source_ref",
+    "license",
+    "review_status",
+    "rights_status",
+    "split"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "enum": [
+        "MIT",
+        "Apache-2.0",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CC-BY-SA-4.0",
+        "CC-BY-NC-4.0",
+        "CC-BY-NC-SA-4.0"
+      ]
+    },
+    "review_status": {
+      "const": "approved"
+    },
+    "rights_status": {
+      "const": "cleared"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "record_kind": {
+      "enum": [
+        "parallel",
+        "lexicon",
+        "text",
+        "speech",
+        "annotation"
+      ]
+    },
+    "source_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "headword": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transcript": {
+      "type": "string",
+      "minLength": 1
+    },
+    "speaker_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audio_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "source_text",
+        "target_text"
+      ]
+    },
+    {
+      "required": [
+        "headword",
+        "definition"
+      ]
+    },
+    {
+      "required": [
+        "text"
+      ]
+    },
+    {
+      "required": [
+        "transcript",
+        "speaker_group",
+        "audio_path"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "record_kind"
+        ],
+        "properties": {
+          "record_kind": {
+            "const": "parallel"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source_text",
+          "target_text"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_kind"
+        ],
+        "properties": {
+          "record_kind": {
+            "const": "lexicon"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "headword",
+          "definition"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_kind"
+        ],
+        "properties": {
+          "record_kind": {
+            "const": "speech"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "transcript",
+          "speaker_group",
+          "audio_path"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_kind"
+        ],
+        "properties": {
+          "record_kind": {
+            "const": "annotation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "text",
+          "label"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_kind"
+        ],
+        "properties": {
+          "record_kind": {
+            "const": "text"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ]
+}
