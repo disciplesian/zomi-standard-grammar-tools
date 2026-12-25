@@ -1,0 +1,65 @@
+# Zomi Standard Grammar — Research Tools
+
+**Zomi Research Institute** | v0.1.0-rc.1 | Code-only research preview
+
+Zomi Standard Grammar (ZSG) supports reusable linguistic research, editorial
+workflows and language technology for the Zomi language. Zomi is the display
+language; the machine-readable language identifier is `ctd`.
+
+This source distribution provides an offline Python CSV validator, JSON Schema,
+and JSONL export utility. It does not contain a grammar dataset, private review
+archive, dictionary, Bible text, model weights, or live API. It does not correct
+grammar or measure linguistic accuracy.
+
+## Install and use
+
+Python 3.10 or newer. From the extracted source directory:
+
+```sh
+python -m pip install .
+zsg-tools /path/to/reviewed.csv --expected 300
+zsg-tools /path/to/reviewed.csv --expected 300 --export /path/to/new.jsonl
+```
+
+Without installation: set PYTHONPATH=src and run `python -m zsg_tools`.
+The output is a JSON structural validation report. The exporter refuses to
+overwrite an existing path; keep inputs and outputs in your authorized workspace.
+It checks declared review and rights fields, not authenticity of approvals.
+A successful report does not grant permission to publish or train.
+
+## Schema
+
+The CSV uses UTF-8 and these exact headers (order may vary):
+
+```csv
+id,category,prompt,answer,review_status,reviewer,review_date,source_ref,source_group,rights_status,split,authorship
+```
+
+IDs must preserve leading zeroes. The expected count defines the contiguous
+ID sequence beginning at 001. Source-group values keep related entries
+together in one split. The machine-readable schema is bundled in
+`src/zsg_tools/record.schema.json`. The structural validator also checks
+duplicate normalized prompts, category and metadata values, and invalid controls.
+
+## Testing
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Test fixtures are deliberately synthetic. They do not establish linguistic or
+rights review or represent real research corpus records.
+
+## Governance and rights
+
+Zomi Research Institute is the institutional home of this project. The MIT
+license covers the software in this code-only distribution, not independently
+sourced literature, datasets, recordings or models. Cite the Institute and
+credited contributors. Data releases require separately verified source-specific
+permissions, attribution, human review, and publication approval.
+
+Website: https://zomiresearch.com
+Language resource center: https://zomilanguage.com
+Hugging Face organization: https://huggingface.co/ZomiLanguage
+
+See CITATION.cff, CONTRIBUTING.md, SECURITY.md, CHANGELOG.md.
