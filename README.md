@@ -13,7 +13,7 @@ grammar or measure linguistic accuracy.
 
 ## Try the browser preview
 
-The [Hugging Face Space](https://huggingface.co/spaces/ZomiLanguage/zomi-standard-grammar-tools) offers a limited CSV header and field-count check using a synthetic example. Use the Python tool for the additional checks.
+The [Hugging Face Space](https://huggingface.co/spaces/ZomiLanguage/zomi-standard-grammar-tools) offers a responsive research toolkit with local CSV structure checking, JSONL preview conversion, Unicode NFC inspection, citation generation and research guides. The synthetic sample is not linguistic data. Use the Python tool for the additional checks. The interface is also available as [`docs/index.html`](docs/index.html).
 
 ## Install and use
 
@@ -51,6 +51,8 @@ duplicate normalized prompts, category and metadata values, and invalid controls
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
+Run the browser-utility tests with `node --test tests/browser-tools.test.cjs` (Node.js 20 or newer).
+
 Test fixtures are deliberately synthetic. They do not establish linguistic or
 rights review or represent real research corpus records.
 
@@ -66,4 +68,15 @@ Website: https://zomiresearch.com
 Language resource center: https://zomilanguage.com
 Hugging Face organization: https://huggingface.co/ZomiLanguage
 
+Original policy and cultural/community guidance documents are licensed CC BY-NC 4.0 as marked; the technical handoff/evaluation documentation and reusable templates use CC BY 4.0 as marked. The MIT code license does not supersede those content licenses.
+
 See CITATION.cff, CONTRIBUTING.md, SECURITY.md, CHANGELOG.md.
+
+## Public-benefit research and release resources
+
+- [White paper — A Living Language, A Shared Future](https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/WHITEPAPER.md) (public consultation version 1.0).
+- [Data governance](https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/DATA_GOVERNANCE.md), [community charter](https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/COMMUNITY_CHARTER.md), [evaluation protocol](https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/EVALUATION_PROTOCOL.md), [AI provider handoff guide](https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/AI_PROVIDER_HANDOFF.md).
+- [Dataset card, model card and release manifest templates](https://github.com/disciplesian/zomi-standard-grammar-tools/tree/main/templates).
+- [Interactive public research toolkit](https://huggingface.co/spaces/ZomiLanguage/zomi-standard-grammar-tools): local CSV/JSONL preview, Unicode NFC inspection and citation generation.
+
+The public toolkit is a code-only preview. A project adopting the standard is not thereby certified, nor has its underlying data been licensed or approved for training. Follow its release gates and verify permissions per artifact.
