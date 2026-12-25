@@ -17,6 +17,9 @@ dependencies = []
 [project.scripts]
 zsg-tools = "zsg_tools.__main__:main"
 zri-verify = "zsg_tools.release:main"
+zri-bench = "zsg_tools.benchmark:main"
+zri-core = "zsg_tools.language_core:main"
+zri-source-pos = "zsg_tools.source_pos:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
