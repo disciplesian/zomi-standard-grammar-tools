@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Zomi Research Institute public-benefit language research tools, documentation and resources.">
+<title>Zomi Research Institute | Research Toolkit</title>
+<style>
+:root{color-scheme:light;--navy:#12354b;--teal:#006c63;--ink:#233a4a;--muted:#526973;--line:#d3e0e6;--bg:#f2f6f8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 22px 45px}header{background:linear-gradient(120deg,#12354b,#175961);border-radius:20px;padding:36px;color:white}
+header .eyebrow{font-weight:700;letter-spacing:.04em;font-size:.85rem;color:#d5f6ee}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:12px 0}header p{max-width:760px;color:#e4f5f7}
+.links{display:flex;flex-wrap:wrap;gap:10px}a{color:#006c63;text-decoration-thickness:1px;text-underline-offset:3px}
+header a{background:#e7f8f5;color:#12354b;padding:9px 14px;border-radius:9px;text-decoration:none;font-weight:700}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0;padding:5px;background:white;border:1px solid var(--line);border-radius:14px}button{font:inherit;cursor:pointer;color:white;background:var(--teal);padding:9px 15px;border-radius:8px;border:1px solid transparent;font-weight:650}
+nav button{background:white;color:var(--ink);flex:1;min-width:max-content}nav button[aria-selected=true]{background:var(--navy);color:white}
+button.secondary{background:#e7eff2;color:var(--ink)}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #a45609;outline-offset:3px}
+section[role=tabpanel]{background:white;padding:27px;border:1px solid var(--line);border-radius:16px;animation:appear .18s ease-out}
+@keyframes appear{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+h2{font-size:1.5rem;margin:0 0 8px;color:var(--navy)}h3{font-size:1.05rem;margin:0 0 6px}.note,small{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:20px 0}.item{padding:17px;border:1px solid var(--line);border-radius:12px;background:#f9fcfd}.item p{margin:6px 0}
+label{display:block;font-weight:650;margin-top:13px}textarea,input{width:100%;border:1px solid #9fb5bf;border-radius:7px;padding:11px;font:inherit;color:var(--ink);background:white}
+textarea{min-height:135px;font:14px/1.5 ui-monospace,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f5;border-radius:9px;padding:15px;max-height:320px;overflow:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.callout{border-left:4px solid var(--teal);padding:14px 17px;background:#e8f4f1;border-radius:4px}.flow{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.flow li{flex:1;min-width:125px;background:#e8f4f1;border-radius:9px;padding:12px;font-weight:650;text-align:center}footer{color:var(--muted);font-size:.9rem;margin-top:20px}
+[hidden]{display:none!important}@media(max-width:570px){main{padding:13px 12px}header{padding:23px}section[role=tabpanel]{padding:17px}nav button{flex:1 1 45%}.actions button{flex:1}}
+</style>
+</head><body><main>
+<header><div class="eyebrow">ZOMI RESEARCH INSTITUTE</div><h1>Language. Literature.<br>Shared future.</h1><p>Open research tools and responsible language resources for the Zomi people, educators, researchers, developers and everyone who wants to help Zomi flourish.</p><div class="links"><a href="https://github.com/disciplesian/zomi-standard-grammar-tools" target="_blank" rel="noopener">Source on GitHub</a><a href="https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/WHITEPAPER.md" target="_blank" rel="noopener">Read the white paper</a></div></header>
+<nav role="tablist" aria-label="Research toolkit">
+<button id="tab-overview" role="tab" aria-selected="true" aria-controls="overview">Overview</button>
+<button id="tab-data" role="tab" aria-selected="false" tabindex="-1" aria-controls="data">Data tools</button>
+<button id="tab-unicode" role="tab" aria-selected="false" tabindex="-1" aria-controls="unicode">Text tools</button>
+<button id="tab-cite" role="tab" aria-selected="false" tabindex="-1" aria-controls="cite">Citations</button>
+<button id="tab-library" role="tab" aria-selected="false" tabindex="-1" aria-controls="library">Guides</button>
+</nav>
+<section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+<h2>Public-benefit research infrastructure</h2><p>Public software, clear rights, cultural care and honest evaluation. The code preview is available today; verified public linguistic datasets and trained models are separate future release candidates.</p>
+<div class="grid"><article class="item"><h3>Language &amp; literature</h3><p>Grammar, lexicography, corpora, history, education.</p></article><article class="item"><h3>Responsible AI</h3><p>Translation, ASR, OCR and NLP with independent evaluation.</p></article><article class="item"><h3>Community participation</h3><p>Voluntary consent, attribution, corrections, cultural integrity.</p></article></div>
+<h3>Release pathway</h3><ol class="flow"><li>Source &amp; rights</li><li>Human review</li><li>Technical checks</li><li>Evaluation</li><li>Publication</li></ol><div class="callout">No private corpus or model is included in this browser toolkit. Input tools operate locally in the page. Use synthetic or nonconfidential examples only.</div>
+</section>
+<section id="data" role="tabpanel" aria-labelledby="tab-data" hidden>
+<h2>CSV structure &amp; JSONL conversion</h2><p>Check the ZSG record header and row structure, then export a local preview. This does not authenticate linguistic review, license or validity for AI training; use the offline Python package for broader checks.</p>
+<label for="csv">CSV content</label><textarea id="csv" spellcheck="false" placeholder="Paste a nonconfidential example"></textarea>
+<div class="actions"><button id="check">Check structure</button><button id="sample" class="secondary">Load synthetic sample</button><button id="export" disabled>Export preview JSONL</button><button id="clear" class="secondary">Clear</button></div><pre id="output" role="status" aria-live="polite">Ready.</pre><p class="note">Maximum input: one million characters. The preview preserves fields; it must not be labeled an approved dataset.</p>
+</section>
+<section id="unicode" role="tabpanel" aria-labelledby="tab-unicode" hidden>
+<h2>Unicode text inspection</h2><p>Compare Unicode NFC normalization and inspect length, words and line counts. Original text is never overwritten.</p><label for="text">Nonconfidential text</label><textarea id="text" spellcheck="false" placeholder="Paste a short example"></textarea><div class="actions"><button id="inspect">Inspect text</button><button id="download-nfc" disabled>Download derived NFC text</button></div><pre id="text-output" role="status" aria-live="polite">Ready.</pre><p class="note">Whitespace-based word counts are approximate; normalization is not spelling or grammar correction.</p>
+</section>
+<section id="cite" role="tabpanel" aria-labelledby="tab-cite" hidden>
+<h2>Generate a citation</h2><p>Enter verified details of the exact publication or released artifact. Do not invent a DOI, creator or version.</p><label for="author">Author or institution</label><input id="author" value="Zomi Research Institute"><label for="title">Title</label><input id="title" value="A Living Language, A Shared Future"><label for="year">Year</label><input id="year" value="2026" inputmode="numeric"><label for="version">Version or revision</label><input id="version" value="1.0"><label for="url">Verified URL or DOI link</label><input id="url" value="https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/WHITEPAPER.md"><div class="actions"><button id="make-cite">Generate citation</button><button id="save-cite" disabled>Download citation</button></div><pre id="citation-result" role="status" aria-live="polite">Ready.</pre>
+</section>
+<section id="library" role="tabpanel" aria-labelledby="tab-library" hidden><h2>Publication and integration library</h2><p>Start with the institutional white paper, then use the relevant guidance and reusable templates. Template placeholders are not approved records.</p>
+<div class="grid" id="guide-list">
+<article class="item"><h3>White paper</h3><p>Vision, public benefit and research architecture.</p><a href="https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/WHITEPAPER.md">Read paper</a></article>
+<article class="item"><h3>Data governance</h3><p>Consent, safety, privacy and rights.</p><a href="https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/DATA_GOVERNANCE.md">Read policy</a></article>
+<article class="item"><h3>AI provider handoff</h3><p>Vendor-neutral data and model packaging.</p><a href="https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/AI_PROVIDER_HANDOFF.md">Read protocol</a></article>
+<article class="item"><h3>Evaluation</h3><p>Independent testing and reproducibility.</p><a href="https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/EVALUATION_PROTOCOL.md">Read protocol</a></article>
+<article class="item"><h3>Community charter</h3><p>Participation and cultural integrity.</p><a href="https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/docs/COMMUNITY_CHARTER.md">Read charter</a></article>
+<article class="item"><h3>Reusable cards &amp; manifest</h3><p>Dataset, model and release templates.</p><a href="https://github.com/disciplesian/zomi-standard-grammar-tools/tree/main/templates">Browse templates</a></article>
+</div><h3>Offline Python package</h3><pre>git clone https://github.com/disciplesian/zomi-standard-grammar-tools.git
+cd zomi-standard-grammar-tools
+python -m pip install .
+zsg-tools reviewed.csv --expected 300</pre></section>
+<footer>Software tools: MIT. Policy and content licenses are stated in each document. No provider partnership or production certification is implied. <a href="https://zomiresearch.com">Zomi Research Institute</a> · <a href="https://zomilanguage.com">Zomi Language</a></footer>
+</main><script>
+"use strict";
+const fields="id,category,prompt,answer,review_status,reviewer,review_date,source_ref,source_group,rights_status,split,authorship".split(",");
+const MAX=1000000;
+function parseCSV(s){let rows=[],row=[],f="",quoted=false,closed=false;const field=()=>{row.push(f);f="";closed=false};const end=()=>{field();rows.push(row);row=[]};for(let i=0;i<s.length;i++){let c=s[i];if(quoted){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else{quoted=false;closed=true}}else f+=c;continue}if(c==='"'){if(f||closed)throw Error("Unexpected quote");quoted=true}else if(c===","){field()}else if(c==="\n"||c==="\r"){if(c==="\r"&&s[i+1]==="\n")i++;end()}else{if(closed)throw Error("Unexpected character after closing quote");f+=c}}if(quoted)throw Error("Unclosed quoted field");if(f||row.length||closed)end();return rows}
+function checkCSV(s){if(s.length>MAX)throw Error("Input exceeds the browser limit");const rows=parseCSV(s.replace(/^\uFEFF/,""));if(!rows.length)throw Error("No CSV supplied");const h=rows.shift(),errors=[];if(h.length!==fields.length||new Set(h).size!==fields.length||fields.some(v=>!h.includes(v)))errors.push("Unexpected, missing or duplicate header fields");if(!rows.length)errors.push("No data rows");rows.forEach((r,i)=>{if(r.length!==h.length)errors.push("Row "+(i+2)+": incorrect field count");else if(r.some(v=>!v.trim()))errors.push("Row "+(i+2)+": blank field")});return {errors,rows:errors.length?[]:rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))}}
+function textInfo(s){if(s.length>MAX)throw Error("Input exceeds the browser limit");const n=s.normalize("NFC");return{originalCodePoints:[...s].length,derivedCodePoints:[...n].length,words:s.trim()?s.trim().split(/\s+/).length:0,lines:s?s.split(/\r\n|\r|\n/).length:0,changed:s!==n,nfc:n}}
+function buildCitation(a,t,y,v,u){if(!a.trim()||!t.trim()||!/^\d{4}$/.test(y)||!v.trim())throw Error("Supply author, title, four-digit year and version");const link=new URL(u);if(!["https:","http:"].includes(link.protocol))throw Error("Use an HTTP(S) publication link");return a.trim()+". ("+y+"). "+t.trim()+" (Version "+v.trim()+"). "+link.href}
+function download(name,text,type="text/plain"){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function bind(){const $=x=>document.getElementById(x);const tabs=[...document.querySelectorAll('[role="tab"]')];function select(tab){tabs.forEach(t=>{const active=t===tab;t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;$(t.getAttribute("aria-controls")).hidden=!active});tab.focus()}tabs.forEach((t,i)=>{t.onclick=()=>select(t);t.onkeydown=e=>{let j;if(e.key==="ArrowRight")j=(i+1)%tabs.length;else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=tabs.length-1;else return;e.preventDefault();select(tabs[j])}});
+let json="",nfc="",citation="";function reset(){json="";$("export").disabled=true}
+$("csv").oninput=reset;$("check").onclick=()=>{reset();try{const r=checkCSV($("csv").value);if(r.errors.length){$("output").textContent=r.errors.slice(0,50).join("\n");return}json=r.rows.map(x=>JSON.stringify(x)).join("\n")+"\n";$("output").textContent="Structure passed: "+r.rows.length+" row(s). Preview only; no review or rights clearance."; $("export").disabled=false}catch(e){$("output").textContent=e.message}};
+$("sample").onclick=()=>{reset();$("csv").value=fields.join(",")+"\n001,syntax,Synthetic fixture,Not a linguistic example,draft,synthetic-test-only,2026-01-01,synthetic,synthetic-1,unknown,unassigned,unknown";$("output").textContent="Synthetic example loaded."};
+$("clear").onclick=()=>{reset();$("csv").value="";$("output").textContent="Ready."};$("export").onclick=()=>{if(json)download("zsg-unreviewed-preview.jsonl",json,"application/x-ndjson")};
+$("text").oninput=()=>{nfc="";$("download-nfc").disabled=true};$("inspect").onclick=()=>{try{let info=textInfo($("text").value);nfc=info.nfc;$("text-output").textContent="Original code points: "+info.originalCodePoints+"\nDerived code points: "+info.derivedCodePoints+"\nApproximate words: "+info.words+"\nLines: "+info.lines+"\nNFC changed: "+info.changed+"\n\nDerived text:\n"+nfc;$("download-nfc").disabled=!nfc}catch(e){$("text-output").textContent=e.message}};$("download-nfc").onclick=()=>{if(nfc)download("zsg-derived-nfc.txt",nfc)};
+["author","title","year","version","url"].forEach(id=>$(id).oninput=()=>{citation="";$("save-cite").disabled=true});$("make-cite").onclick=()=>{citation="";$("save-cite").disabled=true;try{citation=buildCitation(...["author","title","year","version","url"].map(id=>$(id).value));$("citation-result").textContent=citation;$("save-cite").disabled=false}catch(e){$("citation-result").textContent=e.message}};$("save-cite").onclick=()=>{if(citation)download("zri-citation.txt",citation)}
+}
+if(typeof document!=="undefined")bind();if(typeof module!=="undefined")module.exports={parseCSV,checkCSV,textInfo,buildCitation,fields};
+</script></body></html>
