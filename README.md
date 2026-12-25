@@ -31,6 +31,15 @@ overwrite an existing path; keep inputs and outputs in your authorized workspace
 It checks declared review and rights fields, not authenticity of approvals.
 A successful report does not grant permission to publish or train.
 
+## Cross-project dataset and release verifier
+
+The new `zri-verify` CLI provides local JSONL quality screens for parallel translation, lexicon, text, speech and annotation records and checks release manifest file hashes and sizes. See the [reusable verifier guide](docs/DATASET_RELEASE_VERIFIER.md) for schemas, commands and limitations.
+
+```sh
+zri-verify dataset reviewed.jsonl --kind parallel
+zri-verify manifest release-manifest.json --root ./release-package
+```
+
 ## Schema
 
 The CSV uses UTF-8 and these exact headers (order may vary):
