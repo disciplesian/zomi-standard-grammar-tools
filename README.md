@@ -89,3 +89,7 @@ See CITATION.cff, CONTRIBUTING.md, SECURITY.md, CHANGELOG.md.
 - [Interactive public research toolkit](https://huggingface.co/spaces/ZomiLanguage/zomi-standard-grammar-tools): local CSV/JSONL preview, Unicode NFC inspection and citation generation.
 
 The public toolkit is a code-only preview. A project adopting the standard is not thereby certified, nor has its underlying data been licensed or approved for training. Follow its release gates and verify permissions per artifact.
+
+## Shared language infrastructure and benchmark harness
+
+The public code-only package now includes `zri-core` (local Unicode text inspection, source-preserving SQLite dictionary search), `zri-bench` (six research benchmark tracks with exact match, chrF, WER, CER and independently assigned cultural review scores), and `zri-source-pos` (exploratory source-label classifier). See [ZRI language core and benchmark guide](docs/LANGUAGE_CORE_BENCHMARKS.md). The separately licensed owner-authorized [Zomi Dictionary Research Dataset](https://github.com/disciplesian/zomi-dictionary-research-dataset) is public in its own repository. These tools do not provide production translation, grammar correction, ASR, OCR, TTS or independent linguistic certification.
