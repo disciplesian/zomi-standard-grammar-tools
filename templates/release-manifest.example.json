@@ -1,0 +1,16 @@
+{
+  "template_only": true,
+  "template_license": "CC-BY-4.0",
+  "publisher": "Zomi Research Institute",
+  "display_language": "Zomi",
+  "language_code": "ctd",
+  "artifact_type": "dataset",
+  "version": null,
+  "license": null,
+  "source_groups": [],
+  "files": [],
+  "split_counts": null,
+  "evaluation": null,
+  "publication_approved": false,
+  "notes": "Template only. Fill from verified evidence. Do not publish private permission receipts, identifiers, tokens or data."
+}
