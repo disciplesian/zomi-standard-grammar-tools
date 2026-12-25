@@ -16,6 +16,7 @@ dependencies = []
 
 [project.scripts]
 zsg-tools = "zsg_tools.__main__:main"
+zri-verify = "zsg_tools.release:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
