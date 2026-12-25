@@ -19,6 +19,9 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: zsg-tools --help
       - run: zri-verify --help
+      - run: zri-bench --help
+      - run: zri-core --help
+      - run: zri-source-pos --help
 
   browser-tools:
     runs-on: ubuntu-latest
