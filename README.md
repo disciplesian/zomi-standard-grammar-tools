@@ -11,6 +11,10 @@ and JSONL export utility. It does not contain a grammar dataset, private review
 archive, dictionary, Bible text, model weights, or live API. It does not correct
 grammar or measure linguistic accuracy.
 
+## Try the browser preview
+
+The [Hugging Face Space](https://huggingface.co/spaces/ZomiLanguage/zomi-standard-grammar-tools) offers a limited CSV header and field-count check using a synthetic example. Use the Python tool for the additional checks.
+
 ## Install and use
 
 Python 3.10 or newer. From the extracted source directory:
