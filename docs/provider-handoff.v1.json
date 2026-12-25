@@ -1,0 +1,60 @@
+{
+  "institution": "Zomi Research Institute",
+  "version": "1.0",
+  "date": "2026-12-25",
+  "display_language": "Zomi",
+  "machine_language_code": "ctd",
+  "data": {
+    "repo": "https://huggingface.co/datasets/ZomiLanguage/zomi-dictionary-research-dataset",
+    "revision": "b171c8806db7833e5aafe67f8550b046047bfea0",
+    "github": "https://github.com/disciplesian/zomi-dictionary-research-dataset",
+    "github_revision": "c6c74bb8719650687143b94e4c41e9057927e14c",
+    "license": "CC-BY-4.0",
+    "records": 24944,
+    "source_attribution": "Disciple Sian (Sianpu), Zomi Dictionary; Zomi Research Institute",
+    "sha256": "633247dcee4a0b086ccdfcd91d14c8a36798fb24fbdb2db23616e05dcafb178e",
+    "scope": "unsplit source lexical collection; source labels, not independently validated gold",
+    "license_evidence": "owner-authorized pinned export and specific CC BY 4.0 confirmation"
+  },
+  "model": {
+    "repo": "https://huggingface.co/ZomiLanguage/zri-source-pos-research-baseline",
+    "revision": "23ca4e12dd3b6dbb44a469ab4ef4e2352120d9bb",
+    "license": "CC-BY-4.0",
+    "type": "character n-gram multinomial naive Bayes source-label classifier",
+    "test_groups": 2423,
+    "accuracy": 0.7069748245976063,
+    "macro_f1": 0.4396497038881629,
+    "majority_accuracy": 0.585224927775485,
+    "scope": "single-source exact-normalized-form holdout; no independent contextual POS evaluation"
+  },
+  "benchmarks": [
+    "ZomiBench",
+    "ZomiMT-Bench",
+    "ZomiSpeech-Bench",
+    "ZomiGrammar-Bench",
+    "ZomiOCR-Bench",
+    "ZomiCulture-Bench"
+  ],
+  "benchmark_status": "scoring harness implemented; independent cleared benchmark corpora not yet populated",
+  "service": {
+    "contract": "https://github.com/disciplesian/zomi-standard-grammar-tools/blob/main/schemas/language-core.openapi.json",
+    "scope": "local-only reference endpoint; not a hosted production API"
+  },
+  "provider_adoption": {
+    "status": "ready for technical review; no external provider acceptance confirmed",
+    "targets": [
+      "Google Translate / Google Research",
+      "Meta multilingual language and speech research",
+      "Microsoft Research",
+      "OpenAI",
+      "Hugging Face community",
+      "Academic institutions"
+    ],
+    "needed": [
+      "source-disjoint human-reviewed parallel data and translation benchmark",
+      "speaker-consented and speaker-disjoint ASR/TTS data",
+      "independent contextual grammatical and cultural evaluation",
+      "provider-specific ingestion and terms review"
+    ]
+  }
+}
