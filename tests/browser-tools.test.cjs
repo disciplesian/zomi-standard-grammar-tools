@@ -1,0 +1,16 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const vm=require('node:vm');
+const html=readFileSync('docs/index.html','utf8');
+const moduleBox={exports:{}};
+vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],{module:moduleBox,URL});
+const {parseCSV,checkCSV,textInfo,buildCitation,fields}=moduleBox.exports;
+test('quoted CSV and CRLF',()=>assert.equal(JSON.stringify(parseCSV('a,"b,c"\r\n1,2')),JSON.stringify([['a','b,c'],['1','2']])));
+test('unclosed quote rejected',()=>assert.throws(()=>parseCSV('a,"unterminated')));
+test('synthetic preview accepted structurally',()=>assert.equal(checkCSV(fields.join(',')+'\n001,syntax,Synthetic fixture,Not a linguistic example,draft,synthetic-test-only,2026-01-01,synthetic,synthetic-1,unknown,unassigned,unknown').rows.length,1));
+test('header without records rejected',()=>assert(checkCSV(fields.join(',')).errors.length));
+test('wrong header rejected',()=>assert(checkCSV('wrong,header\n1,2').errors.length));
+test('NFC derivative preserves meaning of combining sequence',()=>assert.equal(textInfo('e\u0301').nfc,'é'));
+test('citation',()=>assert.match(buildCitation('ZRI','Tools','2026','1.0','https://example.org'),/ZRI/));
+test('nonweb link rejected',()=>assert.throws(()=>buildCitation('ZRI','Tools','2026','1.0','javascript:alert(1)')));
