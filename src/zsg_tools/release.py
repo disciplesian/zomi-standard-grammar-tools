@@ -7,6 +7,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path, PurePosixPath
+from .secret_screen import contains_sensitive_material
 
 KINDS = {
     "parallel": ("source_text", "target_text"),
@@ -172,6 +173,8 @@ def audit_manifest(path, root):
             if not p.resolve(strict=True).is_relative_to(root) or not p.is_file():
                 raise ValueError("not a regular package file")
             actual_hash, actual_size = digest(p)
+            if contains_sensitive_material(p):
+                issues["possible_secret_material"] += 1
         except (OSError, ValueError, RuntimeError):
             issues["unreadable_or_unsafe_file"] += 1
             continue
@@ -202,3 +205,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+

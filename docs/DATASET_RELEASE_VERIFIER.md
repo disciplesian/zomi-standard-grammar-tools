@@ -48,3 +48,6 @@ Keep source material, permission evidence and private archives out of public rep
 
 ## Distribution hold
 Public dataset/model manifests require `distribution_class: public_reviewed_nonrestricted`. The checker rejects declared restricted-dictionary markers and known master/derivative hashes. This is a conservative guard, not a proof against transformed or undeclared content. Keep raw and private derivatives off publication runners.
+
+## Confidentiality screen
+The release manifest verifier checks inventoried files for common credential patterns and sensitive filenames, without printing matching values. It does not prove that secrets are absent, decrypt archives, or replace a dedicated secret scanner and human review. Keep confidential source inventories and keys private; never put secrets in CI logs or artifacts.

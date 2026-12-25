@@ -60,6 +60,22 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"distribution on hold"):
             prepare(self.root/"missing.csv",self.root/"new-output")
         self.assertFalse((self.root/"new-output").exists())
+    def test_release_credential_screen(self):
+        from zsg_tools.secret_screen import contains_sensitive_material
+        token = ('gh'+'p_'+'A'*36).encode()
+        f=self.manifest(); path=self.root/'asset.txt'; path.write_bytes(b'prefix '+token)
+        self.assertTrue(contains_sensitive_material(path))
+        doc=json.loads(f.read_text());doc['files'][0].update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),bytes=path.stat().st_size);f.write_text(json.dumps(doc))
+        result=audit_manifest(f,self.root)
+        self.assertIn('possible_secret_material',result['errors'])
+        self.assertNotIn(token.decode(),json.dumps(result))
+    def test_key_filename_and_example(self):
+        from zsg_tools.secret_screen import contains_sensitive_material
+        f=self.root/'.env';f.write_text('PLACEHOLDER');self.assertTrue(contains_sensitive_material(f))
+        g=self.root/'.env.example';g.write_text('PLACEHOLDER');self.assertFalse(contains_sensitive_material(g))
+    def test_block_private_key_marker(self):
+        from zsg_tools.secret_screen import sensitive_bytes
+        self.assertTrue(sensitive_bytes(b'-----BEGIN '+b'PRIVATE KEY-----'))
     def test_symlink(self):
         f=self.manifest("link.txt")
         (self.root/"link.txt").symlink_to(self.root/"asset.txt")
@@ -71,3 +87,4 @@ class ReleaseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
