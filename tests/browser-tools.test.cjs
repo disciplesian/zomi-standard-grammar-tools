@@ -21,3 +21,5 @@ test('dictionary invalid header rejected',()=>assert.throws(()=>lexicalRows('bad
 test('single example WER',()=>assert.equal(errorsMetric('one two','one').wer,.5));
 test('single example CER',()=>assert.equal(errorsMetric('one two','one').cer,4/7));
 test('empty reference rejected',()=>assert.throws(()=>errorsMetric('','prediction')));
+
+test('public toolkit contains only synthetic dictionary fixtures and no dataset import or download',()=>{assert.ok(html.includes('fixture-1,fixture,demo-token,synthetic'));assert.ok(html.includes('Zomi Language, LLC'));assert.ok(!html.includes('fetch("./dictionary.csv")'));assert.ok(!html.includes('id="lexfile"'));assert.ok(!html.includes('huggingface.co/datasets/'));assert.ok(!html.includes('Loading authorized dictionary'));});
