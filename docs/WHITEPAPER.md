@@ -106,6 +106,6 @@ Success is measured by responsible reuse, more people learning and using Zomi, t
 9. Meta research. Omnilingual ASR repository (provider research resource, not evidence of a ZRI partnership). https://github.com/facebookresearch/omnilingual-asr
 10. Google Cloud. Cloud Translation language support (consult current provider documentation for applicable support and submission pathways). https://docs.cloud.google.com/translate/docs/languages
 11. Zomi Research Institute. Zomi Standard Grammar Tools (public code preview). https://github.com/disciplesian/zomi-standard-grammar-tools
-12. Zomi Research Institute. Interactive structure checker. https://huggingface.co/spaces/ZomiLanguage/zomi-standard-grammar-tools
+12. Zomi Research Institute. Interactive structure checker. https://huggingface.co/spaces/ZomiLanguage/zomi-research-toolkit
 
 Institutional websites: https://zomiresearch.com and https://zomilanguage.com.
